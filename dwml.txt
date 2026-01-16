@@ -1,0 +1,265 @@
+DWML (DontWorry Markup Language) Specification
+Version: 2.0
+
+===
+Overview
+
+DWML is a simple, escape-free markup language for structured data.
+Designed for LLM-friendliness, human readability, and safe content storage.
+
+DontWorry - no escaping needed, don't worry about special characters.
+
+Key features:
+- No escaping needed - content goes between tags as-is
+- Nothing naked - all content must be in tags
+- Explicit value wrappers with rare character combos
+- Simple regex parsing
+- Unique tags unlikely to appear in normal text
+
+===
+Block Tags
+
+Blocks wrap sections of content. Opening and closing tags use different patterns.
+
+Opener: =d=name=w=
+Closer: =q=name=e=
+
+Examples:
+- =d=meta=w= ... =q=meta=e=
+- =d=config=w= ... =q=config=e=
+- =d=history=w= ... =q=history=e=
+- =d=data=w= ... =q=data=e=
+
+Any name works. Keep it short and descriptive.
+
+===
+Inline Tags
+
+Inline tags wrap content within blocks.
+
+| Tag | Purpose |
+|-----|---------|
+| =x= ... =z= | Key-value content |
+| =+= ... =o= | Added line (diff) |
+| =-= ... =o= | Removed line (diff) |
+| =#= ... =o= | Comment (ignored by parser) |
+
+===
+Value Syntax
+
+Values are wrapped with ;| and |; markers.
+
+Pattern:
+=x= key;|value|; =z=
+
+Multiple values (list):
+=x= key;|value1|;,;|value2|;,;|value3|; =z=
+
+Multiple key-value pairs:
+=x= key1;|value1|; key2;|value2|; =z=
+
+---
+Markers
+
+;| opens value
+|; closes value
+, separates value groups
+
+---
+Why ;| and |; ?
+
+These character combinations are extremely rare in normal text.
+- Semicolon followed by pipe: almost never seen
+- Pipe followed by semicolon: almost never seen
+
+This means content with |pipes| or other:characters works fine:
+=x= content;|this has |pipes| and colons: inside|; =z=
+
+===
+Nothing Naked Rule
+
+All content must be inside tags. No bare text allowed.
+
+Good:
+=d=meta=w=
+=x= file;|./doc.txt|; =z=
+=q=meta=e=
+
+Bad:
+=d=meta=w=
+file:./doc.txt
+=q=meta=e=
+
+===
+Comments
+
+Comments are ignored by parsers.
+
+Syntax: =#= comment text =o=
+
+Example:
+=d=config=w=
+=#= main settings =o=
+=x= theme;|dark|; =z=
+=#= user can change this =o=
+=x= language;|en|; =z=
+=q=config=e=
+
+===
+Full Examples
+
+---
+Simple metadata
+
+=d=meta=w=
+=x= file;|./document.txt|; =z=
+=x= version;|1.0|; =z=
+=x= created;|2026-01-15T10:00:00Z|; =z=
+=q=meta=e=
+
+---
+List values
+
+=d=meta=w=
+=x= tags;|red|;,;|green|;,;|blue|; =z=
+=x= refs;|./file1.txt|;,;|./file2.txt|; =z=
+=q=meta=e=
+
+---
+Multiple keys per line
+
+=d=connection=w=
+=x= host;|localhost|; port;|5432|; db;|myapp|; =z=
+=q=connection=e=
+
+---
+Config with comments
+
+=d=config=w=
+=#= application settings =o=
+=x= app_name;|MyApp|; =z=
+=x= version;|2.1.0|; =z=
+=x= debug;|false|; =z=
+=#= database connection =o=
+=x= db;|localhost|;,;|5432|;,;|myapp_prod|; =z=
+=q=config=e=
+
+---
+Diff history
+
+=d=history=w=
+=x= 2026-01-15T14:00:00Z;|initialized|; =z=
+=+= added this line =o=
+=+= another added line =o=
+=-= removed this line =o=
+=x= 2026-01-15T14:30:00Z;|bumped av1r2|; =z=
+=q=history=e=
+
+---
+DocWire file header
+
+=d=meta=w=
+=#= docwire tracked file =o=
+=x= file;|./filename.txt|; =z=
+=x= version;|av1r1|; =z=
+=x= log;|./.dw/loc/filename.txt|; =z=
+=x= update;|2026-01-15T10:00:00Z|; =z=
+=q=meta=e=
+
+---
+Content with special characters
+
+=d=data=w=
+=x= path;|C:\Users\name\Documents|; =z=
+=x= json;|{"key": "value", "num": 123}|; =z=
+=x= regex;|^[a-z]+$|; =z=
+=x= code;|function() { return x; }|; =z=
+=x= table;|this has |columns| inside|; =z=
+=q=data=e=
+
+===
+Parsing Rules
+
+1. Find blocks by =d=name=w= ... =q=name=e= pattern
+2. Inside block, parse line by line
+3. Skip lines with =#= (comments)
+4. For =x= lines, extract key;|value|; pairs
+5. Split multiple values on ,;| pattern
+6. For diff lines, extract =+= and =-= content
+
+---
+Regex patterns
+
+Block open: =d=(\w+)=w=
+Block close: =q=(\w+)=e=
+Key-value: =x=\s*(.+?)\s*=z=
+Value extract: (\w+);\|([^|]*)\|;
+Comment: =#=(.+?)=o=
+Added: =\+=(.+?)=o=
+Removed: =-=(.+?)=o=
+
+===
+Comparison with v1
+
+| Feature | DWML v1 | DWML v2 |
+|---------|---------|---------|
+| Block open | ##dwname## | =d=name=w= |
+| Block close | ##wdname## | =q=name=e= |
+| Values | key:value | key;|value|; |
+| Lists | key:a\|b\|c | key;|a|;,;|b|;,;|c|; |
+| Nesting | =dw2= =dw3= | removed |
+| Naked content | allowed | not allowed |
+
+===
+Why No Escaping?
+
+DWML tags are designed to be unique:
+- =d= =w= =q= =e= combinations rare
+- ;| and |; almost never in normal text
+- =x= =z= =o= patterns unlikely in content
+
+This means ANY content can be stored:
+- Quotes: "hello" 'world'
+- Backslashes: C:\Users\name
+- Special chars: <>&$%^*(){}[]
+- Code: function() { return x; }
+- JSON: {"key": "value"}
+- Regex: ^[a-z]+$
+- Pipes: |table| columns
+
+No escaping. No corruption. DontWorry.
+
+===
+File Extension
+
+Recommended: .txt, .dwml, or .dwd
+
+===
+Use Cases
+
+- Config files (escape-free values)
+- History/changelog logs
+- Diff storage (added/removed lines)
+- LLM context/memory files
+- Any structured data with unpredictable content
+
+===
+Migration from v1
+
+v1: ##dwmeta##
+    file:./doc.txt
+    version:1.0
+    ##wdmeta##
+
+v2: =d=meta=w=
+    =x= file;|./doc.txt|; =z=
+    =x= version;|1.0|; =z=
+    =q=meta=e=
+
+===
+License
+
+DWML is public domain. Use freely.
+
+===
+END OF SPEC

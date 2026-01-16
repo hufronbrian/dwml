@@ -1,0 +1,29 @@
+feat: Initial release - DWML v1.0 (DontWorry Markup Language)
+
+A simple, escape-free markup language for structured data.
+
+"DontWorry" - you don't have to worry about special characters
+breaking your data.
+
+Format:
+- Block tags: =d=name=w= ... =q=name=e=
+- Inline tags: =dw= =wd= =x= =z= =+= =-= =#= =o=
+- Value syntax: key;|value|; with ;| |; wrappers
+
+Why DWML?
+- Escape-free (semicolon+pipe combo is extremely rare)
+- Safe for code, paths, JSON, quotes, pipes, anything
+- LLM-friendly
+- Human readable
+- Diff-safe
+
+Includes:
+- dwml.txt: Full specification
+- dwml.py: Python reference parser
+- README.md: Documentation with examples
+
+Fork encouraged - extend it, build something better.
+
+Licensed under GPLX-XBasic (Fairware)
+- LICENSE: Base terms
+- FAIRNESS.txt: Contribution tiers

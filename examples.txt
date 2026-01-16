@@ -1,0 +1,209 @@
+DWML Examples
+
+===
+Example 1: Simple Config
+
+=q=##dw-config##=e=
+=#=Application settings=@=
+=x=app_name:|MyApp|:=z=
+=x=version:|2.1.0|:=z=
+=x=debug:|false|:=z=
+=#=Database connection=@=
+=x=db_host:|localhost|,|port|:=o=
+=x=db_port:|5432|:=o=
+=x=db_name:|myapp_prod|:=o=
+=q=##wd-config##=e=
+
+===
+Example 2: User Profile
+
+##dwmeta##
+dw:user_id:|12345|:wd
+dw:username:|john_doe|:wd
+dw:email:|john@example.com|:wd
+dw:bio:|I love coding "stuff" & things! <script>alert('hi')</script>|:wd
+dw:path:|C:\Users\John\Documents|:wd
+##wdmeta##
+
+Note: No escaping needed for quotes, ampersands, HTML, or backslashes.
+
+===
+Example 3: History Log
+
+##dwhistory##
+=dw=
+=x= 2026-01-15T10:00:00Z created =z=
+=#= initial creation =o=
+=wd=
+=dw=
+=x= 2026-01-15T11:30:00Z modified =z=
+=+= added this new line =o=
+=+= added another line =o=
+=-= removed old line =o=
+=#= user requested changes =o=
+=wd=
+=dw=
+=x= 2026-01-15T14:00:00Z bumped v1.2 =z=
+=wd=
+##wdhistory##
+
+===
+Example 4: Nested Data (Task List)
+
+##dwdata##
+=dw=
+=x= Project Alpha =z=
+=dw2=
+=x2= Task 1: Setup =z2=
+=dw3=
+=x3= Subtask 1.1: Install dependencies =z3=
+=x3= Subtask 1.2: Configure environment =z3=
+=wd3=
+=wd2=
+=dw2=
+=x2= Task 2: Development =z2=
+=dw3=
+=x3= Subtask 2.1: Build frontend =z3=
+=x3= Subtask 2.2: Build backend =z3=
+=x3= Subtask 2.3: Integration =z3=
+=wd3=
+=wd2=
+=wd=
+=dw=
+=x= Project Beta =z=
+=dw2=
+=x2= Task 1: Research =z2=
+=wd2=
+=wd=
+##wddata##
+
+===
+Example 5: Code Storage (No Escaping!)
+
+##dwdata##
+=dw=
+=x= JavaScript function =z=
+=+= function greet(name) { =o=
+=+=   return "Hello, " + name + "!"; =o=
+=+= } =o=
+=wd=
+=dw=
+=x= Python regex =z=
+=+= pattern = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$' =o=
+=wd=
+=dw=
+=x= JSON data =z=
+=+= {"users": [{"name": "John", "age": 30}, {"name": "Jane", "age": 25}]} =o=
+=wd=
+=dw=
+=x= Shell command =z=
+=+= find . -name "*.txt" -exec grep -l "pattern" {} \; =o=
+=wd=
+##wddata##
+
+===
+Example 6: Multi-Language Content
+
+##dwmeta##
+title_en:|Hello World|:
+title_es:|Hola Mundo|:
+title_jp:|こんにちは世界|:
+title_emoji:|Hello 👋 World 🌍|:
+##wdmeta##
+
+===
+Example 7: API Response Log
+
+##dwhistory##
+=dw=
+=x= 2026-01-15T09:00:00Z GET /api/users =z=
+=+= Status: 200 OK =o=
+=+= Response: {"users": [{"id": 1, "name": "Alice"}, {"id": 2, "name": "Bob"}]} =o=
+=wd=
+=dw=
+=x= 2026-01-15T09:01:00Z POST /api/users =z=
+=+= Status: 201 Created =o=
+=+= Request: {"name": "Charlie", "email": "charlie@test.com"} =o=
+=+= Response: {"id": 3, "name": "Charlie"} =o=
+=wd=
+=dw=
+=x= 2026-01-15T09:02:00Z GET /api/users/999 =z=
+=+= Status: 404 Not Found =o=
+=+= Response: {"error": "User not found"} =o=
+=#= investigated - user was deleted =o=
+=wd=
+##wdhistory##
+
+===
+Example 8: Simple List with Pipe Separator
+
+##dwconfig##
+=x=allowed_extensions:|txt|,|md|,|json|,|yaml|,|toml|:=z=
+blocked_ips:|192.168.1.1|10.0.0.1|172.16.0.1|:
+tags:|important|urgent|review|done|:
+##wdconfig##
+
+===
+Example 9: Mixed Content Document
+
+##dwmeta##
+title:|Project Documentation|:
+author:|Dev Team|:
+created:|2026-01-15|:
+##wdmeta##
+
+##dwconfig##
+format:|dwml|:
+version:|1.0|:
+##wdconfig##
+
+##dwhistory##
+=dw=
+=x= 2026-01-15T10:00:00Z document created =z=
+=wd=
+##wdhistory##
+
+##dwdata##
+=dw=
+=x= Section 1: Introduction =z=
+=+= This is the introduction text. =o=
+=+= It can contain "quotes" and special <chars>. =o=
+=wd=
+=dw=
+=x= Section 2: Details =z=
+=dw2=
+=x2= Subsection 2.1 =z2=
+=+= More detailed information here. =o=
+=wd2=
+=wd=
+##wddata##
+
+===
+Example 10: LLM Context/Memory
+
+##dwmeta##
+session_id:abc123
+user:vee
+assistant:claude
+started:2026-01-15T08:00:00Z
+##wdmeta##
+
+##dwhistory##
+=dw=
+=x= 2026-01-15T08:00:00Z session start =z=
+=#= user preferences loaded =o=
+=wd=
+=dw=
+=x= 2026-01-15T08:05:00Z user asked about DWML =z=
+=+= Q: What is DWML? =o=
+=+= A: DWML is DocWire Markup Language, an escape-free format. =o=
+=wd=
+=dw=
+=x= 2026-01-15T08:10:00Z user asked for examples =z=
+=+= Q: Show me examples =o=
+=+= A: Here are some examples... =o=
+=wd=
+##wdhistory##
+
+===
+END OF EXAMPLES
