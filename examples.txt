@@ -1,209 +1,196 @@
-DWML Examples
+DWML v1.0 Examples
 
 ===
 Example 1: Simple Config
 
-=q=##dw-config##=e=
-=#=Application settings=@=
-=x=app_name:|MyApp|:=z=
-=x=version:|2.1.0|:=z=
-=x=debug:|false|:=z=
-=#=Database connection=@=
-=x=db_host:|localhost|,|port|:=o=
-=x=db_port:|5432|:=o=
-=x=db_name:|myapp_prod|:=o=
-=q=##wd-config##=e=
+=d=config=w=
+=#= Application settings =o=
+=x= app_name;|MyApp|; =z=
+=x= version;|2.1.0|; =z=
+=x= debug;|false|; =z=
+=#= Database connection =o=
+=x= db_host;|localhost|; =z=
+=x= db_port;|5432|; =z=
+=x= db_name;|myapp_prod|; =z=
+=q=config=e=
 
 ===
 Example 2: User Profile
 
-##dwmeta##
-dw:user_id:|12345|:wd
-dw:username:|john_doe|:wd
-dw:email:|john@example.com|:wd
-dw:bio:|I love coding "stuff" & things! <script>alert('hi')</script>|:wd
-dw:path:|C:\Users\John\Documents|:wd
-##wdmeta##
+=d=meta=w=
+=x= user_id;|12345|; =z=
+=x= username;|john_doe|; =z=
+=x= email;|john@example.com|; =z=
+=x= bio;|I love coding "stuff" & things! <script>alert('hi')</script>|; =z=
+=x= path;|C:\Users\John\Documents|; =z=
+=q=meta=e=
 
 Note: No escaping needed for quotes, ampersands, HTML, or backslashes.
 
 ===
 Example 3: History Log
 
-##dwhistory##
+=d=history=w=
 =dw=
-=x= 2026-01-15T10:00:00Z created =z=
+=x= 2026-01-15T10:00:00Z;|created|; =z=
 =#= initial creation =o=
 =wd=
 =dw=
-=x= 2026-01-15T11:30:00Z modified =z=
+=x= 2026-01-15T11:30:00Z;|modified|; =z=
 =+= added this new line =o=
 =+= added another line =o=
 =-= removed old line =o=
 =#= user requested changes =o=
 =wd=
 =dw=
-=x= 2026-01-15T14:00:00Z bumped v1.2 =z=
+=x= 2026-01-15T14:00:00Z;|bumped v1.2|; =z=
 =wd=
-##wdhistory##
+=q=history=e=
 
 ===
-Example 4: Nested Data (Task List)
+Example 4: Task List
 
-##dwdata##
+=d=data=w=
 =dw=
-=x= Project Alpha =z=
-=dw2=
-=x2= Task 1: Setup =z2=
-=dw3=
-=x3= Subtask 1.1: Install dependencies =z3=
-=x3= Subtask 1.2: Configure environment =z3=
-=wd3=
-=wd2=
-=dw2=
-=x2= Task 2: Development =z2=
-=dw3=
-=x3= Subtask 2.1: Build frontend =z3=
-=x3= Subtask 2.2: Build backend =z3=
-=x3= Subtask 2.3: Integration =z3=
-=wd3=
-=wd2=
+=x= project;|Project Alpha|; =z=
+=x= task;|Setup|; =z=
+=x= subtasks;|Install dependencies|;,;|Configure environment|; =z=
 =wd=
 =dw=
-=x= Project Beta =z=
-=dw2=
-=x2= Task 1: Research =z2=
-=wd2=
+=x= project;|Project Alpha|; =z=
+=x= task;|Development|; =z=
+=x= subtasks;|Build frontend|;,;|Build backend|;,;|Integration|; =z=
 =wd=
-##wddata##
+=dw=
+=x= project;|Project Beta|; =z=
+=x= task;|Research|; =z=
+=wd=
+=q=data=e=
 
 ===
 Example 5: Code Storage (No Escaping!)
 
-##dwdata##
+=d=data=w=
 =dw=
-=x= JavaScript function =z=
+=x= language;|JavaScript|; =z=
 =+= function greet(name) { =o=
 =+=   return "Hello, " + name + "!"; =o=
 =+= } =o=
 =wd=
 =dw=
-=x= Python regex =z=
+=x= language;|Python|; =z=
 =+= pattern = r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$' =o=
 =wd=
 =dw=
-=x= JSON data =z=
+=x= language;|JSON|; =z=
 =+= {"users": [{"name": "John", "age": 30}, {"name": "Jane", "age": 25}]} =o=
 =wd=
 =dw=
-=x= Shell command =z=
+=x= language;|Shell|; =z=
 =+= find . -name "*.txt" -exec grep -l "pattern" {} \; =o=
 =wd=
-##wddata##
+=q=data=e=
 
 ===
 Example 6: Multi-Language Content
 
-##dwmeta##
-title_en:|Hello World|:
-title_es:|Hola Mundo|:
-title_jp:|こんにちは世界|:
-title_emoji:|Hello 👋 World 🌍|:
-##wdmeta##
+=d=meta=w=
+=x= title_en;|Hello World|; =z=
+=x= title_es;|Hola Mundo|; =z=
+=x= title_jp;|こんにちは世界|; =z=
+=x= title_emoji;|Hello 👋 World 🌍|; =z=
+=q=meta=e=
 
 ===
 Example 7: API Response Log
 
-##dwhistory##
+=d=history=w=
 =dw=
-=x= 2026-01-15T09:00:00Z GET /api/users =z=
+=x= 2026-01-15T09:00:00Z;|GET /api/users|; =z=
 =+= Status: 200 OK =o=
 =+= Response: {"users": [{"id": 1, "name": "Alice"}, {"id": 2, "name": "Bob"}]} =o=
 =wd=
 =dw=
-=x= 2026-01-15T09:01:00Z POST /api/users =z=
+=x= 2026-01-15T09:01:00Z;|POST /api/users|; =z=
 =+= Status: 201 Created =o=
 =+= Request: {"name": "Charlie", "email": "charlie@test.com"} =o=
 =+= Response: {"id": 3, "name": "Charlie"} =o=
 =wd=
 =dw=
-=x= 2026-01-15T09:02:00Z GET /api/users/999 =z=
+=x= 2026-01-15T09:02:00Z;|GET /api/users/999|; =z=
 =+= Status: 404 Not Found =o=
 =+= Response: {"error": "User not found"} =o=
 =#= investigated - user was deleted =o=
 =wd=
-##wdhistory##
+=q=history=e=
 
 ===
-Example 8: Simple List with Pipe Separator
+Example 8: List with Multiple Values
 
-##dwconfig##
-=x=allowed_extensions:|txt|,|md|,|json|,|yaml|,|toml|:=z=
-blocked_ips:|192.168.1.1|10.0.0.1|172.16.0.1|:
-tags:|important|urgent|review|done|:
-##wdconfig##
+=d=config=w=
+=x= allowed_extensions;|txt|;,;|md|;,;|json|;,;|yaml|; =z=
+=x= blocked_ips;|192.168.1.1|;,;|10.0.0.1|;,;|172.16.0.1|; =z=
+=x= tags;|important|;,;|urgent|;,;|review|;,;|done|; =z=
+=q=config=e=
 
 ===
 Example 9: Mixed Content Document
 
-##dwmeta##
-title:|Project Documentation|:
-author:|Dev Team|:
-created:|2026-01-15|:
-##wdmeta##
+=d=meta=w=
+=x= title;|Project Documentation|; =z=
+=x= author;|Dev Team|; =z=
+=x= created;|2026-01-15|; =z=
+=q=meta=e=
 
-##dwconfig##
-format:|dwml|:
-version:|1.0|:
-##wdconfig##
+=d=config=w=
+=x= format;|dwml|; =z=
+=x= version;|1.0|; =z=
+=q=config=e=
 
-##dwhistory##
+=d=history=w=
 =dw=
-=x= 2026-01-15T10:00:00Z document created =z=
+=x= 2026-01-15T10:00:00Z;|document created|; =z=
 =wd=
-##wdhistory##
+=q=history=e=
 
-##dwdata##
+=d=data=w=
 =dw=
-=x= Section 1: Introduction =z=
+=x= section;|Introduction|; =z=
 =+= This is the introduction text. =o=
 =+= It can contain "quotes" and special <chars>. =o=
 =wd=
 =dw=
-=x= Section 2: Details =z=
-=dw2=
-=x2= Subsection 2.1 =z2=
+=x= section;|Details|; =z=
 =+= More detailed information here. =o=
-=wd2=
 =wd=
-##wddata##
+=q=data=e=
 
 ===
 Example 10: LLM Context/Memory
 
-##dwmeta##
-session_id:abc123
-user:vee
-assistant:claude
-started:2026-01-15T08:00:00Z
-##wdmeta##
+=d=meta=w=
+=x= session_id;|abc123|; =z=
+=x= user;|vee|; =z=
+=x= assistant;|claude|; =z=
+=x= started;|2026-01-15T08:00:00Z|; =z=
+=q=meta=e=
 
-##dwhistory##
+=d=history=w=
 =dw=
-=x= 2026-01-15T08:00:00Z session start =z=
+=x= 2026-01-15T08:00:00Z;|session start|; =z=
 =#= user preferences loaded =o=
 =wd=
 =dw=
-=x= 2026-01-15T08:05:00Z user asked about DWML =z=
+=x= 2026-01-15T08:05:00Z;|user asked about DWML|; =z=
 =+= Q: What is DWML? =o=
-=+= A: DWML is DocWire Markup Language, an escape-free format. =o=
+=+= A: DWML is DontWorry Markup Language, an escape-free format. =o=
 =wd=
 =dw=
-=x= 2026-01-15T08:10:00Z user asked for examples =z=
+=x= 2026-01-15T08:10:00Z;|user asked for examples|; =z=
 =+= Q: Show me examples =o=
 =+= A: Here are some examples... =o=
 =wd=
-##wdhistory##
+=q=history=e=
 
 ===
 END OF EXAMPLES
